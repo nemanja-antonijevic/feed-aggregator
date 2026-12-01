@@ -22,6 +22,10 @@ public final class FeedSourceAddressResolverGroup
 
     private static final String BLOCKED_ADDRESS_MESSAGE =
             "feed source address is not allowed";
+    private static final byte[] WELL_KNOWN_NAT64_PREFIX = {
+            0x00, 0x64, (byte) 0xff, (byte) 0x9b,
+            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    };
 
     private final AddressResolverGroup<InetSocketAddress> delegateGroup;
     private final boolean allowPrivateAddresses;
@@ -142,7 +146,8 @@ public final class FeedSourceAddressResolverGroup
 
         private static boolean isBlocked(InetAddress address) {
             byte[] bytes = address.getAddress();
-            if (address instanceof Inet6Address && isIpv4Mapped(bytes)) {
+            if (address instanceof Inet6Address
+                    && (isIpv4Mapped(bytes) || isWellKnownNat64(bytes))) {
                 return isBlockedIpv4(Arrays.copyOfRange(bytes, 12, 16));
             }
             if (address instanceof Inet4Address) {
@@ -152,6 +157,7 @@ public final class FeedSourceAddressResolverGroup
                 return address.isAnyLocalAddress()
                         || address.isLoopbackAddress()
                         || address.isLinkLocalAddress()
+                        || address.isSiteLocalAddress()
                         || address.isMulticastAddress()
                         || (bytes[0] & 0xfe) == 0xfc;
             }
@@ -173,6 +179,13 @@ public final class FeedSourceAddressResolverGroup
                     || (first == 192 && second == 168)
                     || (first == 100 && second >= 64 && second <= 127)
                     || (first >= 224 && first <= 239);
+        }
+
+        private static boolean isWellKnownNat64(byte[] bytes) {
+            return Arrays.equals(
+                    bytes, 0, WELL_KNOWN_NAT64_PREFIX.length,
+                    WELL_KNOWN_NAT64_PREFIX, 0, WELL_KNOWN_NAT64_PREFIX.length
+            );
         }
 
         private static boolean isIpv4Mapped(byte[] bytes) {

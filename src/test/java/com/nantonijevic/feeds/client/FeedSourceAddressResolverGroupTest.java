@@ -205,6 +205,74 @@ class FeedSourceAddressResolverGroupTest {
                         "febfffffffffffffffffffffffffffff"
                 ),
                 Arguments.of(
+                        "IPv6 site-local first",
+                        "fec00000000000000000000000000000"
+                ),
+                Arguments.of(
+                        "IPv6 site-local last",
+                        "feffffffffffffffffffffffffffffff"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 loopback first",
+                        "0064ff9b00000000000000007f000000"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 loopback last",
+                        "0064ff9b00000000000000007fffffff"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 any-local",
+                        "0064ff9b000000000000000000000000"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 link-local first",
+                        "0064ff9b0000000000000000a9fe0000"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 link-local last",
+                        "0064ff9b0000000000000000a9feffff"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 site-local 10 first",
+                        "0064ff9b00000000000000000a000000"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 site-local 10 last",
+                        "0064ff9b00000000000000000affffff"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 site-local 172 first",
+                        "0064ff9b0000000000000000ac100000"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 site-local 172 last",
+                        "0064ff9b0000000000000000ac1fffff"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 site-local 192 first",
+                        "0064ff9b0000000000000000c0a80000"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 site-local 192 last",
+                        "0064ff9b0000000000000000c0a8ffff"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 CGNAT first",
+                        "0064ff9b000000000000000064400000"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 CGNAT last",
+                        "0064ff9b0000000000000000647fffff"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 multicast first",
+                        "0064ff9b0000000000000000e0000000"
+                ),
+                Arguments.of(
+                        "NAT64 IPv4 multicast last",
+                        "0064ff9b0000000000000000efffffff"
+                ),
+                Arguments.of(
                         "IPv6 ULA first",
                         "fc000000000000000000000000000000"
                 ),
@@ -239,6 +307,26 @@ class FeedSourceAddressResolverGroupTest {
                 Arguments.of("after CGNAT", "100.128.0.0"),
                 Arguments.of("before IPv4 multicast", "223.255.255.255"),
                 Arguments.of("public IPv4", "8.8.8.8"),
+                Arguments.of(
+                        "IPv6 outside link-local and site-local",
+                        "fe7fffffffffffffffffffffffffffff"
+                ),
+                Arguments.of(
+                        "NAT64 public IPv4",
+                        "0064ff9b000000000000000008080808"
+                ),
+                Arguments.of(
+                        "NAT64 non-any-local zero/8",
+                        "0064ff9b000000000000000000000001"
+                ),
+                Arguments.of(
+                        "before NAT64 prefix with private IPv4 tail",
+                        "0064ff9affffffffffffffff7f000001"
+                ),
+                Arguments.of(
+                        "after NAT64 prefix with private IPv4 tail",
+                        "0064ff9b00000000000000017f000001"
+                ),
                 Arguments.of(
                         "public IPv6",
                         "20014860486000000000000000008888"
