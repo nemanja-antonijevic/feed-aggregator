@@ -145,4 +145,4 @@ for polling, and any Docker/JDWP work.
 - Two harness results were discarded and redone: one mutation did not compile, and the IPv6 loopback
   mutation **survived** the first run. `::1` had no test case, so the test was added and the mutation
   is now killed.
-- Not covered, documented in the README: the deprecated `fec0::/10` range and NAT64 (`64:ff9b::/96`).
+- Not covered, documented in the README: the deprecated `fec0::/10` range and NAT64 (`64:ff9b::/96`). Closed on 2026-12-01: `fec0::/10` is blocked and `64:ff9b::/96` is judged by its embedded IPv4 address; the local-use prefix `64:ff9b:1::/48` stays uncovered.
